@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Administrator Access | SSU RPm Testimonial Ceremony</title>
+<link rel="icon" href="https://wxyzofficial.sirv.com/RPm/trident.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+  :root {
+    --deep-royal: #32145F;
+    --dark-violet: #241039;
+    --primary-purple: #673AB7;
+    --soft-lavender: #EDE7F6;
+    --light-lavender: #F7F3FC;
+    --gold: #D4AF37;
+    --gold-light: #E8D07A;
+    --white: #FFFFFF;
+    --dark-text: #252033;
+    --muted: #6B6480;
+    --danger: #C0392B;
+    --success: #1E8E5A;
+    --warning: #B9770E;
+    --shadow-lg: 0 20px 60px rgba(50, 20, 95, 0.22);
+    --radius: 20px;
+    --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(103, 58, 183, 0.45) 0%, transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.10) 0%, transparent 45%),
+      linear-gradient(155deg, #2B1153 0%, #241039 55%, #1A0B2C 100%);
+    color: var(--dark-text);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px 18px;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: -180px; left: -180px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    box-shadow: 0 0 0 60px rgba(212, 175, 55, 0.04), 0 0 0 130px rgba(212, 175, 55, 0.02);
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    bottom: -220px; right: -160px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1px solid rgba(103, 58, 183, 0.25);
+    box-shadow: 0 0 0 60px rgba(103, 58, 183, 0.05);
+    pointer-events: none;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 44px 38px 40px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    animation: rise 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--gold), var(--primary-purple), var(--gold));
+  }
+
+  .brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .brand img {
+    width: 52px; height: 52px;
+    object-fit: contain;
+    background: var(--light-lavender);
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 4px 14px rgba(50, 20, 95, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.35);
+  }
+  .brand-divider { width: 1px; height: 32px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); }
+
+  .card-header { text-align: center; margin-bottom: 30px; }
+  .card-header .eyebrow {
+    display: inline-block;
+    font-size: 0.64rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary-purple);
+    margin-bottom: 10px;
+  }
+  .card-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: var(--deep-royal);
+    line-height: 1.22;
+    margin-bottom: 6px;
+  }
+  .card-header p { font-size: 0.86rem; color: var(--muted); }
+
+  .tabs {
+    display: flex;
+    background: var(--light-lavender);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 26px;
+    gap: 4px;
+  }
+  .tab {
+    flex: 1;
+    padding: 11px 8px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .tab i { font-size: 0.8rem; }
+  .tab.active {
+    background: var(--white);
+    color: var(--deep-royal);
+    box-shadow: 0 3px 10px rgba(50, 20, 95, 0.12);
+  }
+  .tab:focus-visible { outline: 2px solid var(--primary-purple); outline-offset: 2px; }
+
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 8px;
+  }
+  .field label i { color: var(--primary-purple); font-size: 0.84rem; }
+  .control-wrap { position: relative; }
+  .control-wrap .lead {
+    position: absolute;
+    left: 15px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-purple);
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+  .field input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--dark-text);
+    background: var(--light-lavender);
+    border: 1.5px solid #E2D9F2;
+    border-radius: 11px;
+    padding: 13px 15px 13px 44px;
+    outline: none;
+    transition: all var(--transition);
+    min-height: 48px;
+  }
+  .field input::placeholder { color: #A39BB5; }
+  .field input:focus {
+    border-color: var(--primary-purple);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(103, 58, 183, 0.12);
+  }
+  .field.invalid input { border-color: var(--danger); background: #FDF1F0; }
+  .field .error-msg {
+    display: none;
+    color: var(--danger);
+    font-size: 0.76rem;
+    margin-top: 6px;
+    align-items: center;
+    gap: 5px;
+  }
+  .field.invalid .error-msg { display: flex; }
+  .toggle-pw {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 6px;
+    font-size: 0.9rem;
+    transition: color var(--transition);
+    border-radius: 6px;
+  }
+  .toggle-pw:hover { color: var(--primary-purple); }
+  .toggle-pw:focus-visible { outline: 2px solid var(--primary-purple); }
+
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all var(--transition);
+    min-height: 50px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--deep-royal), var(--primary-purple));
+    color: var(--white);
+    box-shadow: 0 8px 22px rgba(50, 20, 95, 0.32);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(50, 20, 95, 0.42);
+  }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .btn-spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  .btn.loading .btn-spinner { display: block; }
+  .btn.loading .btn-icon { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .link-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: var(--primary-purple);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 4px 2px;
+    transition: color var(--transition);
+  }
+  .link-btn:hover { color: var(--deep-royal); text-decoration: underline; }
+  .link-btn:focus-visible { outline: 2px solid var(--primary-purple); border-radius: 4px; }
+
+  .row-between {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+    margin-top: -4px;
+  }
+
+  .notice {
+    font-size: 0.76rem;
+    color: var(--muted);
+    background: var(--light-lavender);
+    border: 1px solid rgba(103, 58, 183, 0.12);
+    border-left: 3px solid var(--primary-purple);
+    padding: 11px 13px;
+    border-radius: 8px;
+    margin-top: 20px;
+    line-height: 1.55;
+    display: flex;
+    gap: 8px;
+  }
+  .notice i { color: var(--primary-purple); margin-top: 2px; flex-shrink: 0; }
+
+  .back-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.82rem;
+  }
+  .back-link a {
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transition);
+  }
+  .back-link a:hover { color: var(--primary-purple); }
+
+  .footer-note {
+    text-align: center;
+    color: #9C8FB8;
+    font-size: 0.72rem;
+    margin-top: 24px;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    top: 20px; right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: min(400px, calc(100vw - 40px));
+    pointer-events: none;
+  }
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--white);
+    border-radius: 13px;
+    padding: 15px 16px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+    border-left: 4px solid var(--primary-purple);
+    pointer-events: auto;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+    overflow: hidden;
+    position: relative;
+  }
+  .toast.show { transform: translateX(0); }
+  .toast.hide { transform: translateX(120%); }
+  .toast.success { border-left-color: var(--success); }
+  .toast.error { border-left-color: var(--danger); }
+  .toast.warning { border-left-color: var(--warning); }
+  .toast-icon {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 0.95rem;
+  }
+  .toast.success .toast-icon { background: #E4F5EC; color: var(--success); }
+  .toast.error .toast-icon { background: #FBEAE8; color: var(--danger); }
+  .toast.warning .toast-icon { background: #FDF3E0; color: var(--warning); }
+  .toast.info .toast-icon { background: var(--soft-lavender); color: var(--primary-purple); }
+  .toast-body { flex: 1; min-width: 0; }
+  .toast-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 2px; color: var(--dark-text); }
+  .toast-msg { font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+  .toast-close {
+    background: none; border: none; cursor: pointer;
+    color: #B0A8C0; font-size: 0.8rem; padding: 2px;
+  }
+  .toast-close:hover { color: var(--dark-text); }
+  .toast-progress {
+    position: absolute; bottom: 0; left: 0;
+    height: 3px; width: 100%;
+    transform-origin: left;
+    animation: toastProgress linear forwards;
+  }
+  .toast.success .toast-progress { background: var(--success); }
+  .toast.error .toast-progress { background: var(--danger); }
+  .toast.warning .toast-progress { background: var(--warning); }
+  .toast.info .toast-progress { background: var(--primary-purple); }
+  @keyframes toastProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(36, 16, 57, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: none;
+    place-items: center;
+  }
+  .overlay.active { display: grid; }
+  .overlay-box {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 32px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+  .overlay-spinner {
+    width: 48px; height: 48px;
+    margin: 0 auto 16px;
+    border: 4px solid var(--soft-lavender);
+    border-top-color: var(--primary-purple);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .overlay-box p { font-weight: 600; color: var(--deep-royal); font-size: 0.9rem; }
+
+  @media (max-width: 480px) {
+    .card { padding: 34px 24px 30px; }
+    .card-header h1 { font-size: 1.55rem; }
+    .toast-container { top: 12px; right: 12px; left: 12px; max-width: none; }
+    .toast { transform: translateY(-140%); }
+    .toast.show { transform: translateY(0); }
+    .toast.hide { transform: translateY(-140%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">
+    <img src="https://wxyzofficial.sirv.com/SSU/ssu.jpg" alt="SSU" />
+    <div class="brand-divider"></div>
+    <img src="https://wxyzofficial.sirv.com/RPm/psychsoc.png" alt="Psychology Society" />
+  </div>
+
+  <div class="card-header">
+    <div class="eyebrow">Samar State University</div>
+    <h1>Administrator Access</h1>
+    <p>RPm Testimonial Ceremony Management Portal</p>
+  </div>
+
+  <!-- SIGN IN -->
+  <div class="panel active" id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+    <form id="login-form" novalidate autocomplete="on">
+      <div class="field" id="field-login-email">
+        <label for="login-email"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email Address</label>
+        <div class="control-wrap">
+          <i class="fa-regular fa-envelope lead" aria-hidden="true"></i>
+          <input type="email" id="login-email" placeholder="admin@example.com" autocomplete="username" required />
+        </div>
+        <div class="error-msg"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Please enter a valid email address.</span></div>
+      </div>
+      <div class="field" id="field-login-password">
+        <label for="login-password"><i class="fa-solid fa-lock" aria-hidden="true"></i> Password</label>
+        <div class="control-wrap">
+          <i class="fa-solid fa-lock lead" aria-hidden="true"></i>
+          <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required />
+          <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">
+            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="error-msg"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Password is required.</span></div>
+      </div>
+
+      <div class="row-between">
+        <button type="button" class="link-btn" id="forgot-btn">Forgot password?</button>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="login-submit">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <i class="fa-solid fa-right-to-bracket btn-icon" aria-hidden="true"></i>
+        <span>Sign In</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="back-link">
+    <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Return to Registration Form</a>
+  </div>
+</div>
+
+<div class="footer-note">SAMAR STATE UNIVERSITY &middot; PSYCHOLOGY SOCIETY</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<div class="overlay" id="overlay" role="alertdialog" aria-modal="true" aria-label="Processing">
+  <div class="overlay-box">
+    <div class="overlay-spinner" aria-hidden="true"></div>
+    <p id="overlay-text">Please wait&hellip;</p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAdHV6qwh-v0HE1mPsxqhWxKeO7BrmYpfI",
+    authDomain: "br76n65g.firebaseapp.com",
+    projectId: "br76n65g",
+    storageBucket: "br76n65g.firebasestorage.app",
+    messagingSenderId: "922741574615",
+    appId: "1:922741574615:web:edf59727a676f6e496d992",
+    measurementId: "G-9E2R4P7272"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  /* ============ TOAST ============ */
+  const toastContainer = document.getElementById('toast-container');
+  const TOAST_ICONS = { success: 'fa-circle-check', error: 'fa-circle-exclamation', warning: 'fa-triangle-exclamation', info: 'fa-circle-info' };
+  function showToast(type, title, message, duration = 5000) {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.setAttribute('role', 'alert');
+    const icon = document.createElement('div'); icon.className = 'toast-icon';
+    const i = document.createElement('i'); i.className = `fa-solid ${TOAST_ICONS[type] || TOAST_ICONS.info}`;
+    i.setAttribute('aria-hidden', 'true'); icon.appendChild(i);
+    const body = document.createElement('div'); body.className = 'toast-body';
+    const t = document.createElement('div'); t.className = 'toast-title'; t.textContent = title;
+    const m = document.createElement('div'); m.className = 'toast-msg'; m.textContent = message;
+    body.appendChild(t); body.appendChild(m);
+    const close = document.createElement('button'); close.className = 'toast-close';
+    close.setAttribute('aria-label', 'Dismiss'); close.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+    const prog = document.createElement('div'); prog.className = 'toast-progress'; prog.style.animationDuration = duration + 'ms';
+    toast.appendChild(icon); toast.appendChild(body); toast.appendChild(close); toast.appendChild(prog);
+    toastContainer.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    let removed = false;
+    const remove = () => {
+      if (removed) return; removed = true;
+      toast.classList.remove('show'); toast.classList.add('hide');
+      setTimeout(() => toast.remove(), 400);
+    };
+    close.addEventListener('click', remove);
+    const timer = setTimeout(remove, duration);
+    toast.addEventListener('mouseenter', () => clearTimeout(timer));
+  }
+
+  /* ============ OVERLAY ============ */
+  const overlay = document.getElementById('overlay');
+  const overlayText = document.getElementById('overlay-text');
+  function showOverlay(text = 'Please wait…') { overlayText.textContent = text; overlay.classList.add('active'); }
+  function hideOverlay() { overlay.classList.remove('active'); }
+
+  /* ============ PASSWORD VISIBILITY ============ */
+  document.querySelectorAll('.toggle-pw').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-target');
+      const input = document.getElementById(id);
+      if (!input) return;
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      btn.innerHTML = `<i class="fa-regular ${isPw ? 'fa-eye-slash' : 'fa-eye'}" aria-hidden="true"></i>`;
+      btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+    });
+  });
+
+  /* ============ VALIDATION HELPERS ============ */
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setFieldState(fieldId, valid, message) {
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+    field.classList.toggle('invalid', !valid);
+    const span = field.querySelector('.error-msg span');
+    if (span && message) span.textContent = message;
+  }
+
+  /* ============ LOGIN ============ */
+  const loginForm = document.getElementById('login-form');
+  const loginSubmit = document.getElementById('login-submit');
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    let ok = true;
+    if (!EMAIL_REGEX.test(email)) { setFieldState('field-login-email', false, 'Please enter a valid email address.'); ok = false; }
+    else setFieldState('field-login-email', true);
+    if (!password || password.length < 6) { setFieldState('field-login-password', false, 'Password must be at least 6 characters.'); ok = false; }
+    else setFieldState('field-login-password', true);
+    if (!ok) return;
+
+    loginSubmit.disabled = true;
+    loginSubmit.classList.add('loading');
+    showOverlay('Verifying credentials…');
+
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      const user = cred.user;
+      const adminSnap = await getDoc(doc(db, 'admins', user.uid));
+      if (!adminSnap.exists() || adminSnap.data().role !== 'admin') {
+        await signOut(auth);
+        showToast('error', 'Access Denied', 'Your account is not authorized as an administrator. Please contact an existing administrator for approval.', 7000);
+        return;
+      }
+      showToast('success', 'Welcome', 'Signing you in…');
+      setTimeout(() => { window.location.href = 'responds.html'; }, 700);
+    } catch (err) {
+      console.error(err);
+      let msg = 'Unable to sign in. Please try again.';
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+        msg = 'Invalid email or password. Please try again.';
+      } else if (err.code === 'auth/too-many-requests') {
+        msg = 'Too many failed attempts. Please try again later.';
+      } else if (err.code === 'auth/network-request-failed') {
+        msg = 'Network error. Please check your connection.';
+      }
+      showToast('error', 'Sign In Failed', msg, 6500);
+    } finally {
+      hideOverlay();
+      loginSubmit.disabled = false;
+      loginSubmit.classList.remove('loading');
+    }
+  });
+
+  /* ============ FORGOT PASSWORD ============ */
+  document.getElementById('forgot-btn').addEventListener('click', async () => {
+    const email = document.getElementById('login-email').value.trim();
+    if (!EMAIL_REGEX.test(email)) {
+      setFieldState('field-login-email', false, 'Enter your email address first, then click "Forgot password?".');
+      document.getElementById('login-email').focus();
+      showToast('warning', 'Email Required', 'Please enter your email address before requesting a reset link.');
+      return;
+    }
+    showOverlay('Sending reset link…');
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showToast('success', 'Reset Email Sent', 'Check your inbox for password reset instructions.', 7000);
+    } catch (err) {
+      let msg = 'Unable to send reset email. Please try again.';
+      if (err.code === 'auth/user-not-found') msg = 'No account is registered with that email address.';
+      else if (err.code === 'auth/invalid-email') msg = 'Please enter a valid email address.';
+      else if (err.code === 'auth/too-many-requests') msg = 'Too many requests. Please try again later.';
+      showToast('error', 'Reset Failed', msg, 6500);
+    } finally {
+      hideOverlay();
+    }
+  });
+
+  /* ============ REDIRECT IF ALREADY SIGNED IN AS ADMIN ============ */
+  onAuthStateChanged(auth, async (user) => {
+    if (!user || user.isAnonymous) return;
+    try {
+      const snap = await getDoc(doc(db, 'admins', user.uid));
+      if (snap.exists() && snap.data().role === 'admin') {
+        window.location.href = 'responds.html';
+      }
+    } catch (_) { /* ignore */ }
+  });
+</script>
+</body>
+</html>
