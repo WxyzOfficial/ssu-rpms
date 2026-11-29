@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dashboard | SSU RPm Testimonial Ceremony</title>
+<title>Dashboard | SSU RPm Motorcade and Testimonial Dinner</title>
 <link rel="icon" href="https://wxyzofficial.sirv.com/RPm/trident.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -396,7 +396,7 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 940px;
+    min-width: 1080px;
   }
   thead th {
     background: linear-gradient(145deg, var(--deep-royal), #3D1F70);
@@ -929,9 +929,9 @@
         <input type="search" id="search-input" placeholder="Search by name, contact number, or Facebook…" aria-label="Search responses" />
       </div>
       <select class="filter-select" id="filter-attendance" aria-label="Filter by attendance">
-        <option value="all">All Responses</option>
-        <option value="yes">Will Attend</option>
-        <option value="no">Will Not Attend</option>
+        <option value="all">All Dinner Responses</option>
+        <option value="yes">Dinner: Will Attend</option>
+        <option value="no">Dinner: Will Not Attend</option>
       </select>
       <select class="filter-select" id="filter-grad" aria-label="Filter by graduation year">
         <option value="all">All Graduation Years</option>
@@ -957,14 +957,15 @@
               <th scope="col">Year Passed</th>
               <th scope="col">Contact Number</th>
               <th scope="col">Facebook</th>
-              <th scope="col">Attendance</th>
+              <th scope="col">Motorcade</th>
+              <th scope="col">Testimonial Dinner</th>
               <th scope="col">Date Submitted</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody id="table-body">
             <!-- Skeleton rows -->
-            <tr class="skeleton-row"><td><div class="skel" style="width:80%"></div></td><td><div class="skel" style="width:60%"></div></td><td><div class="skel" style="width:60%"></div></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:80%"></div></td><td><div class="skel" style="width:50%"></div></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:70%"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skel" style="width:80%"></div></td><td><div class="skel" style="width:60%"></div></td><td><div class="skel" style="width:60%"></div></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:80%"></div></td><td><div class="skel" style="width:50%"></div></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:55%"></div></td></tr>
             <tr class="skeleton-row"><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:50%"></div></td><td><div class="skel" style="width:50%"></div></td><td><div class="skel" style="width:60%"></div></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel" style="width:50%"></div></td><td><div class="skel" style="width:60%"></div></td><td><div class="skel" style="width:60%"></div></td></tr>
             <tr class="skeleton-row"><td><div class="skel" style="width:75%"></div></td><td><div class="skel" style="width:55%"></div></td><td><div class="skel" style="width:55%"></div></td><td><div class="skel" style="width:65%"></div></td><td><div class="skel" style="width:75%"></div></td><td><div class="skel" style="width:55%"></div></td><td><div class="skel" style="width:65%"></div></td><td><div class="skel" style="width:65%"></div></td></tr>
           </tbody>
@@ -1037,8 +1038,15 @@
           <input type="text" id="edit-facebook" required maxlength="300" />
         </div>
         <div class="form-field">
-          <label for="edit-attendance">Attendance</label>
-          <select id="edit-attendance" required>
+          <label for="edit-motorcadeAttendance">Motorcade</label>
+          <select id="edit-motorcadeAttendance" required>
+            <option value="Yes, I will attend.">Yes, I will attend.</option>
+            <option value="No, I will not be able to attend.">No, I will not be able to attend.</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="edit-dinnerAttendance">Testimonial Dinner</label>
+          <select id="edit-dinnerAttendance" required>
             <option value="Yes, I will attend.">Yes, I will attend.</option>
             <option value="No, I will not be able to attend.">No, I will not be able to attend.</option>
           </select>
@@ -1195,12 +1203,10 @@
   function formatDate(ts) {
     if (!ts) return '—';
     try {
-      // Firestore Timestamp
       if (typeof ts.toDate === 'function') {
         const d = ts.toDate();
         return d.toLocaleString('en-PH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
       }
-      // If it's a Date
       if (ts instanceof Date) {
         return ts.toLocaleString('en-PH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
       }
@@ -1268,7 +1274,9 @@
           yearPassed: data.yearPassed || '',
           contactNumber: data.contactNumber || '',
           facebook: data.facebook || '',
-          attendance: data.attendance || '',
+          motorcadeAttendance: data.motorcadeAttendance || '',
+          dinnerAttendance: data.dinnerAttendance || data.attendance || '',
+          attendance: data.dinnerAttendance || data.attendance || '',
           submittedAt: data.submittedAt || null,
           anonymousUid: data.anonymousUid || ''
         };
@@ -1311,7 +1319,6 @@
 
     const rebuild = (select, years, keepValue, placeholder) => {
       const prev = keepValue;
-      // Remove all but first option
       while (select.options.length > 1) select.remove(1);
       years.forEach((y) => {
         const opt = document.createElement('option');
@@ -1327,7 +1334,6 @@
     };
     rebuild(gradSelect, gradYears, currentGradFilter, 'All Graduation Years');
     rebuild(passSelect, passYears, currentPassFilter, 'All Passing Years');
-    // Update local state if the previously-selected value no longer exists
     currentGradFilter = gradSelect.value;
     currentPassFilter = passSelect.value;
   }
@@ -1370,7 +1376,7 @@
     if (filteredResponses.length === 0) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 8;
+      td.colSpan = 9;
       td.style.padding = '0';
       const emptyDiv = document.createElement('div');
       emptyDiv.className = 'empty-state';
@@ -1391,7 +1397,6 @@
     pageItems.forEach((r) => {
       const tr = document.createElement('tr');
 
-      // Name
       const tdName = document.createElement('td');
       const nameSpan = document.createElement('div');
       nameSpan.className = 'cell-name';
@@ -1399,51 +1404,46 @@
       tdName.appendChild(nameSpan);
       tr.appendChild(tdName);
 
-      // Year graduated
       const tdGrad = document.createElement('td');
       tdGrad.textContent = r.yearGraduated || '—';
       tr.appendChild(tdGrad);
 
-      // Year passed
       const tdPass = document.createElement('td');
       tdPass.textContent = r.yearPassed || '—';
       tr.appendChild(tdPass);
 
-      // Contact
       const tdContact = document.createElement('td');
       tdContact.textContent = r.contactNumber || '—';
       tr.appendChild(tdContact);
 
-      // Facebook
       const tdFb = document.createElement('td');
       tdFb.className = 'cell-fb';
       tdFb.textContent = r.facebook || '—';
       tdFb.title = r.facebook || '';
       tr.appendChild(tdFb);
 
-      // Attendance
-      const tdAtt = document.createElement('td');
-      const pill = document.createElement('span');
-      if (r.attendance === 'Yes, I will attend.') {
-        pill.className = 'pill yes';
-        pill.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Will Attend';
-      } else if (r.attendance === 'No, I will not be able to attend.') {
-        pill.className = 'pill no';
-        pill.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i> Not Attending';
-      } else {
-        pill.className = 'pill';
-        pill.textContent = '—';
-      }
-      tdAtt.appendChild(pill);
-      tr.appendChild(tdAtt);
+      [r.motorcadeAttendance, r.dinnerAttendance].forEach((value) => {
+        const tdAttendance = document.createElement('td');
+        const pill = document.createElement('span');
+        if (value === 'Yes, I will attend.') {
+          pill.className = 'pill yes';
+          pill.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Will Attend';
+        } else if (value === 'No, I will not be able to attend.') {
+          pill.className = 'pill no';
+          pill.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i> Not Attending';
+        } else {
+          pill.className = 'pill';
+          pill.textContent = '—';
+        }
+        tdAttendance.appendChild(pill);
+        tr.appendChild(tdAttendance);
+      });
 
-      // Date
       const tdDate = document.createElement('td');
       tdDate.className = 'cell-muted';
       tdDate.textContent = formatDate(r.submittedAt);
       tr.appendChild(tdDate);
 
-      // Actions
       const tdActions = document.createElement('td');
       const actionsDiv = document.createElement('div');
       actionsDiv.className = 'actions';
@@ -1556,8 +1556,12 @@
           <div class="detail-value">${escapeHtml(r.contactNumber)}</div>
         </div>
         <div class="detail-item">
-          <div class="detail-label">Attendance</div>
-          <div class="detail-value">${escapeHtml(r.attendance)}</div>
+          <div class="detail-label">Motorcade Attendance</div>
+          <div class="detail-value">${escapeHtml(r.motorcadeAttendance || '—')}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Testimonial Dinner Attendance</div>
+          <div class="detail-value">${escapeHtml(r.dinnerAttendance || r.attendance || '—')}</div>
         </div>
         <div class="detail-item full">
           <div class="detail-label">Facebook Account / Link</div>
@@ -1580,7 +1584,8 @@
     document.getElementById('edit-yearPassed').value = r.yearPassed;
     document.getElementById('edit-contactNumber').value = r.contactNumber;
     document.getElementById('edit-facebook').value = r.facebook;
-    document.getElementById('edit-attendance').value = r.attendance;
+    document.getElementById('edit-motorcadeAttendance').value = r.motorcadeAttendance || 'No, I will not be able to attend.';
+    document.getElementById('edit-dinnerAttendance').value = r.dinnerAttendance || r.attendance || 'No, I will not be able to attend.';
     document.getElementById('edit-modal').classList.add('active');
   }
 
@@ -1592,15 +1597,16 @@
     const yearPassed = document.getElementById('edit-yearPassed').value.trim();
     const contactNumber = document.getElementById('edit-contactNumber').value.trim();
     const facebook = document.getElementById('edit-facebook').value.trim().replace(/\s+/g, ' ');
-    const attendance = document.getElementById('edit-attendance').value;
+    const motorcadeAttendance = document.getElementById('edit-motorcadeAttendance').value;
+    const dinnerAttendance = document.getElementById('edit-dinnerAttendance').value;
 
-    // Validation
     if (fullName.length < 3) return showToast('error', 'Invalid Name', 'Please enter a valid full name.');
     if (!/^\d{4}$/.test(yearGraduated)) return showToast('error', 'Invalid Year', 'Please enter a valid graduation year.');
     if (!/^\d{4}$/.test(yearPassed)) return showToast('error', 'Invalid Year', 'Please enter a valid passing year.');
     if (!/^(?:\+63|0)9\d{9}$/.test(contactNumber.replace(/[\s\-()]/g, ''))) return showToast('error', 'Invalid Contact', 'Please enter a valid Philippine mobile number.');
     if (facebook.length < 2) return showToast('error', 'Invalid Facebook', 'Please enter the Facebook account name or link.');
-    if (!['Yes, I will attend.', 'No, I will not be able to attend.'].includes(attendance)) return showToast('error', 'Invalid Attendance', 'Please select an attendance option.');
+    const validAttendance = ['Yes, I will attend.', 'No, I will not be able to attend.'];
+    if (!validAttendance.includes(motorcadeAttendance) || !validAttendance.includes(dinnerAttendance)) return showToast('error', 'Invalid Attendance', 'Please select an option for both events.');
 
     showOverlay('Saving changes…');
     try {
@@ -1610,7 +1616,9 @@
         yearPassed,
         contactNumber: contactNumber.replace(/[\s\-()]/g, ''),
         facebook,
-        attendance,
+        motorcadeAttendance,
+        dinnerAttendance,
+        attendance: dinnerAttendance,
         updatedAt: serverTimestamp()
       });
       document.getElementById('edit-modal').classList.remove('active');
@@ -1688,7 +1696,6 @@
       currentView = btn.getAttribute('data-view');
       currentPage = 1;
 
-      // Update titles & filter defaults
       const titleMap = { dashboard: 'Dashboard', all: 'All Responses', attending: 'Attending', 'not-attending': 'Not Attending' };
       const subMap = {
         dashboard: 'Real-time overview of all submitted registrations.',
@@ -1699,10 +1706,8 @@
       document.getElementById('page-title').textContent = titleMap[currentView] || 'Dashboard';
       document.getElementById('page-sub').textContent = subMap[currentView] || '';
       document.getElementById('topbar-title').textContent = titleMap[currentView] || 'Dashboard';
-      // The attendance dropdown remains independent; view mode uses the button
       applyFiltersAndRender(true);
 
-      // Close sidebar on mobile
       sidebar.classList.remove('open');
       sidebarBackdrop.classList.remove('active');
     });
@@ -1751,11 +1756,10 @@
       showToast('warning', 'No Data', 'There are no responses to export.');
       return;
     }
-    // Determine current list for export: use the currently filtered list so that admins can export what they see.
     const exportList = filteredResponses.length > 0 ? filteredResponses : allResponses;
-    const headers = ['Full Name', 'Year Graduated', 'Year Passed', 'Contact Number', 'Facebook', 'Attendance', 'Date Submitted'];
+    const headers = ['Full Name', 'Year Graduated', 'Year Passed', 'Contact Number', 'Facebook', 'Motorcade', 'Testimonial Dinner', 'Date Submitted'];
     const rows = exportList.map((r) => [
-      r.fullName, r.yearGraduated, r.yearPassed, r.contactNumber, r.facebook, r.attendance, formatDate(r.submittedAt)
+      r.fullName, r.yearGraduated, r.yearPassed, r.contactNumber, r.facebook, r.motorcadeAttendance, r.dinnerAttendance || r.attendance, formatDate(r.submittedAt)
     ]);
     const csv = [headers, ...rows].map((row) =>
       row.map((cell) => {
@@ -1792,7 +1796,8 @@
         <td>${escapeHtml(r.yearPassed)}</td>
         <td>${escapeHtml(r.contactNumber)}</td>
         <td>${escapeHtml(r.facebook)}</td>
-        <td>${escapeHtml(r.attendance)}</td>
+        <td>${escapeHtml(r.motorcadeAttendance || '—')}</td>
+        <td>${escapeHtml(r.dinnerAttendance || r.attendance || '—')}</td>
         <td>${escapeHtml(formatDate(r.submittedAt))}</td>
       </tr>
     `).join('');
@@ -1829,7 +1834,7 @@
         </div>
         <div class="meta">Printed: ${new Date().toLocaleString('en-PH')} &middot; Records: ${printList.length}</div>
         <table>
-          <thead><tr><th>Full Name</th><th>Year Graduated</th><th>Year Passed</th><th>Contact Number</th><th>Facebook</th><th>Attendance</th><th>Date Submitted</th></tr></thead>
+          <thead><tr><th>Full Name</th><th>Year Graduated</th><th>Year Passed</th><th>Contact Number</th><th>Facebook</th><th>Motorcade</th><th>Testimonial Dinner</th><th>Date Submitted</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
         <div class="footer">Generated from the SSU RPm Testimonial Ceremony Registration System</div>
