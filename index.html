@@ -1093,7 +1093,7 @@
     },
     emailAddress: (value) => {
       const v = value.trim();
-      if (!/^[^\\s@]+@[^\s@]+\.[^\\s@]+$/.test(v)) return { valid: false, message: 'Please enter a valid email address.' };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return { valid: false, message: 'Please enter a valid email address.' };
       return { valid: true, value: v };
     },
     yearGraduated: (value) => {
